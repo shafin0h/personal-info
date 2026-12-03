@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "@fontsource/inter/latin-500.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: #fff;
+  color: #000;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Typography: Inter Medium, tight tracking, 1.3 line height */
+.type {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.type-small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  line-height: 1;
+}
+
+/* Inline links — soft grey highlight, dotted underline, pink on hover */
+.link {
+  color: #000;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  padding: 1px;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.link:hover {
+  color: #fa4083;
+  background: #ffe0f2;
+  text-decoration-color: #fa4083;
+}
+
+/* Product links — green highlight, blue on hover */
+.link-product {
+  color: #161616;
+  background: #d6f8bc;
+  border-radius: 4px;
+  padding: 1px;
+  text-decoration: underline dotted #314b1c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.link-product:hover {
+  color: #0061ff;
+  background: #def3ff;
+  text-decoration-color: #0061ff;
+}
+
+.link:focus-visible,
+.link-product:focus-visible,
+.book:focus-visible {
+  outline: 2px solid #0061ff;
+  outline-offset: 3px;
+}
+
+/* Featured card */
+.card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.04);
+  border-left: 2px solid rgba(0, 0, 0, 0.13);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .card {
+    flex-direction: row;
+  }
+}
+
+/* Book mockup (pure CSS, no image needed) */
+.book {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 146px;
+  aspect-ratio: 0.76;
+  text-decoration: none;
+}
+.book-back {
+  position: absolute;
+  top: 49%;
+  left: -3px;
+  right: -3px;
+  aspect-ratio: 0.827;
+  background: #d9d9d9;
+  border-radius: 2px;
+  transform: translateY(-50%) rotateY(-21deg);
+  box-shadow: 0.24px 0.64px 0.61px -0.81px #0000003b,
+    0.72px 1.93px 1.86px -1.63px #00000038,
+    1.91px 5.1px 4.9px -2.44px #0003,
+    6px 16px 15.38px -3.25px #00000021;
+}
+.book-pages {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  right: -19px;
+  width: 51px;
+  background: #fff;
+  overflow: hidden;
+  transform: perspective(1200px) rotateY(-99deg);
+}
+.book-front {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 144px;
+  aspect-ratio: 0.753;
+  transform: translateX(-50%);
+  border-radius: 3px 2px 2px 3px;
+  background: #161616;
+  color: #f4f1ea;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+.book-front::before {
+  /* spine crease */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.book:hover .book-front {
+  transform: translateX(-50%) translateY(-2px);
+}
+.book-title {
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: pre-line;
+}
+.book-author {
+  font-size: 9px;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+.book-rule {
+  height: 6px;
+  width: 28px;
+  background: #d6f8bc;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
